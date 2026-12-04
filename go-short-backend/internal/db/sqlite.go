@@ -3,15 +3,18 @@ package db
 import (
 	"database/sql"
 	"fmt"
+
+	_ "github.com/mattn/go-sqlite3"
 )
 
+// Move to migrations
 const schema = `
 CREATE TABLE IF NOT EXISTS users (
 	id INTEGER PRIMARY KEY AUTOINCREMENT,
 	email TEXT UNIQUE NOT NULL,
 	password TEXT NOT NULL,
 	created_at	TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-	):
+	);
 CREATE TABLE IF NOT EXISTS urls (
 	id INTEGER PRIMARY KEY AUTOINCREMENT,
 	long_url TEXT NOT NULL,
