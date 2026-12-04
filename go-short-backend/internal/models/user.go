@@ -11,10 +11,3 @@ type User struct {
 	PasswordHash string `json:"password"`
 	CreatedAt    string `json:"created_at"`
 }
-
-/*
-type Claims struct {
-	UserID int `json:"user_id"`
-	jwt.RegisteredClaims
-}
-*/

@@ -4,6 +4,7 @@ import (
 	"errors"
 	"math"
 	"slices"
+	"strings"
 )
 
 const base62Chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz1234567890"
@@ -29,9 +30,9 @@ func Decode(s string) (int64, error) {
 		return 0, ErrInvalid
 	}
 	var n int64
-	for _, c in range s {
+	for _, c := range s {
 		i := int64(strings.IndexRune(base62Chars, c))
-		if i < 0 || n > (math.MaxInt64 - i)/base {
+		if i < 0 || n > (math.MaxInt64-i)/base {
 			return 0, ErrInvalid
 		}
 		n = n*base + i
